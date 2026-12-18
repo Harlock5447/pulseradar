@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: "Space Grotesk", system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #09090b;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #f4f4f5;
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    -webkit-tap-highlight-color: rgba(255, 92, 26, 0.16);
+  }
+
+  button,
+  a,
+  select,
+  input {
+    touch-action: manipulation;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+}
+
+@layer components {
+  /* Anodized charcoal Bento module */
+  .hw-module {
+    @apply rounded-[10px] border border-[#222227] bg-[#121215];
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Recessed internal well for charts, inputs, tracks */
+  .hw-well {
+    @apply rounded-[8px] border border-[#1D1D22] bg-[#0B0B0D];
+  }
+
+  /* Crisp keyboard focus ring in Signal Orange #FF5C1A */
+  .focus-hw {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C1A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121215];
+  }
+
+  .focus-hw-base {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C1A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B];
+  }
+
+  /* Tactile hardware button microinteraction (explicit properties, no transition-all) */
+  .btn-hw {
+    transition-property: background-color, border-color, color, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn-hw:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+/* Continuous Live Signal Ticker */
+@keyframes hwTickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hw-ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: hwTickerScroll 42s linear infinite;
+}
+
+.hw-ticker-viewport:hover .hw-ticker-track,
+.hw-ticker-viewport:focus-within .hw-ticker-track {
+  animation-play-state: paused;
+}
+
+/* Purposeful compositor-only micro-transitions */
+@keyframes hwPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hwModeSwap {
+  from {
+    opacity: 0.72;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hwMentionIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hwToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hwDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hwBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.anim-hw-panel {
+  animation: hwPanelReveal 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.anim-hw-swap {
+  animation: hwModeSwap 160ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.anim-hw-mention {
+  animation: hwMentionIn 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.anim-hw-toast {
+  animation: hwToastIn 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.anim-hw-drawer {
+  animation: hwDrawerIn 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.anim-hw-backdrop {
+  animation: hwBackdropIn 160ms ease-out both;
+}
+
+.hw-needle {
+  transition: transform 380ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hw-svg-color {
+  transition: stroke 200ms ease, fill 200ms ease;
+}
+
+.feed-row-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 104px;
+}
+
+/* Honor prefers-reduced-motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  .hw-ticker-track {
+    animation: none !important;
+  }
+
+  .hw-ticker-viewport {
+    overflow-x: auto;
+  }
+
+  .anim-hw-panel,
+  .anim-hw-swap,
+  .anim-hw-mention,
+  .anim-hw-toast,
+  .anim-hw-drawer,
+  .anim-hw-backdrop {
+    animation: none !important;
+  }
+
+  .btn-hw,
+  .btn-hw:active:not(:disabled),
+  .hw-needle,
+  .hw-svg-color {
+    transition-duration: 0.01ms !important;
+    transform: none;
+  }
+
+  .animate-spin {
+    animation-duration: 1.8s;
+  }
+}
+
+/* Machined dark scrollbar */
+.hw-scroll {
+  overscroll-behavior: contain;
+}
+.hw-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.hw-scroll::-webkit-scrollbar-track {
+  background: #0b0b0d;
+}
+.hw-scroll::-webkit-scrollbar-thumb {
+  background: #27272e;
+  border-radius: 3px;
+}
+.hw-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ff5c1a;
+}

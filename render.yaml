@@ -1,0 +1,23 @@
+# Render Blueprint — PulseRadar Backend (Plan Gratuito)
+# Documentación: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: pulseradar-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: CORS_ORIGINS
+        value: http://localhost:5173,http://127.0.0.1:5173
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: DEFAULT_TOPICS
+        value: Inteligencia Artificial,Criptomonedas,Economía,Fútbol
+      - key: NLP_PROVIDER
+        value: local
