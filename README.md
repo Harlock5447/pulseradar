@@ -12,9 +12,9 @@
 
 ## Demo en vivo
 
-- **Aplicación Web (Vercel):** `https://TU-PROYECTO.vercel.app` *(reemplaza con tu URL pública de Vercel)*
-- **API & Swagger UI (Render):** `https://pulseradar-api.onrender.com/docs`
-- **Health Check:** `https://pulseradar-api.onrender.com/health`
+- **Aplicación Web (Vercel):** https://pulseradar-wheat.vercel.app
+- **API & Swagger UI (Render):** https://pulseradar-h3kd.onrender.com/docs
+- **Health Check:** https://pulseradar-h3kd.onrender.com/health
 
 > **Nota sobre el plan gratuito de Render:** si la API lleva más de 15 minutos inactiva, la primera carga puede tardar ~20–40 segundos mientras despierta la instancia (*cold start*). El frontend muestra automáticamente un aviso discreto (`"Conectando con el servidor…"`) y reintenta la conexión sin recargar la página.
 
